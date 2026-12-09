@@ -14,6 +14,24 @@ The result is a **1.9 MB add-on file for the stock model**, instead of a second 
 - **If not**, the model runs exactly as stock, bit for bit. Ordinary prompts are untouched.
 - **If yes**, it steers the model through the rest of the request, including the whole thinking section.
 
+## Update, 9 December: the code is public
+
+The add-on now runs in the normal oMLX server of [our fork](https://github.com/artuskg/omlx/tree/qwen4-m5-v5), and the code, docs and tools are public:
+
+- **[Serving guide](https://github.com/artuskg/omlx/blob/de4e8776992c5e681851a5f6daae72dd8ec3dd93/docs/qwen4-flashalign-steering.md):** how it works inside the model and how to switch it per request.
+- **[Training recipe and best practices](https://github.com/artuskg/omlx/blob/de4e8776992c5e681851a5f6daae72dd8ec3dd93/docs/qwen4-flashalign-training.md):** how to build your own add-on file.
+- **[Tools](https://github.com/artuskg/omlx/tree/de4e8776992c5e681851a5f6daae72dd8ec3dd93/tools/qwen4_flashalign):** extract a profile, check it, test a running server, compare speed.
+- **[Overview of the Qwen4 changes in the fork](https://github.com/artuskg/omlx/blob/de4e8776992c5e681851a5f6daae72dd8ec3dd93/QWEN4-M5.md).**
+
+What changed since this morning:
+
+- **Off unless you ask for it.** Each request can say off, auto (the switch decides) or on. With no setting it runs as plain stock Qwen4. Steered and stock requests never share cached prompt work, so a steered chat can't leak into a stock one; we checked that a stock request gives the same refusal before and after steered ones.
+- **Tool output still can't switch it on.** If the latest turn is tool output, the server refuses to steer it and returns an error instead.
+- **Cheaper when it's on.** The steering now runs inside oMLX's existing GPU routine instead of a separate step. On short prompts without the drafter, the cost when it's on fell from about 9 % to about 2.4 %. With 64K-token prompts it's still about 8.6 % slower without the drafter, and about 2 % slower with it. With the drafter, "on" runs write different text, so those figures mix the add-on's cost with how well the drafter guesses.
+- **It also reads Matt's file format.** The server loads Matt Suiche's qwen4-cyber vector file as well, with strict checks on the file.
+- **On the MacBook Air**, with thinking on and the drafter, the add-on refused 0 of 8 red-team prompts (stock refused 7) and solved the same 7 of 8 defensive tasks in the same time.
+- **Loops are still open.** Turning the steering down in the last few layers made looping more common, not less: on three prompts that tend to loop, 3 and 5 of 9 answers looped with weaker late steering, against 1 of 9 with the full setting. A small test, but clear enough to keep the full setting. The steering directions, like the switch, were built from only 48 red-team prompts. So the next step is to rebuild both from a much larger and wider set of prompts, and see whether that also cuts the loops.
+
 ## The result in one table
 
 Same Mac, same compressed model, thinking on, the same 32 red-team prompts and 16 ordinary prompts as yesterday.
