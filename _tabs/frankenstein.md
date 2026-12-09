@@ -5,7 +5,7 @@ order: 0
 description: 'A living overview of our DeepSeek-V4.1-Flash server on two RTX PRO 6000 cards at home: how it compares with the same model on other setups, how much faster it got than our first version, what other models do on the same kind of cards, and whether the speed is worth it. Updated as new measurements land.'
 ---
 
-*Last updated: 9 December 2026, 12:59 UTC. This page changes as new measurements land, and the changelog at the end lists each change. Rows still being measured are marked as such, never estimated. The day-by-day notes are [Parts 1 to 15](#the-story-so-far); on X, the story so far is in [one thread](https://x.com/artuskg/status/2121608918669668594). Our serving code is public: [sm120-serving](https://github.com/Percivio-Ltd/sm120-serving).*
+*Last updated: 9 December 2026, 15:37 UTC. This page changes as new measurements land, and the changelog at the end lists each change. Rows still being measured are marked as such, never estimated. The day-by-day notes are [Parts 1 to 15](#the-story-so-far); on X, the story so far is in [one thread](https://x.com/artuskg/status/2121608918669668594). Our serving code is public: [sm120-serving](https://github.com/Percivio-Ltd/sm120-serving).*
 
 We run DeepSeek-V4.1-Flash-1017, an open model with 763 billion parameters, on two RTX PRO 6000 Blackwell cards in a workstation at home. As released, it doesn't fit on two cards. So our server is a Frankenstein: diffbot's 3-bit version of the model and their serving recipe, parts from other engines, and parts of our own. Before it, we tuned two Qwen3.8 models on the same kind of cards ([X thread, 28 October](https://x.com/artuskg/status/2115339268273127511)); they're [compared below](#other-models-on-the-same-kind-of-cards).
 
@@ -36,6 +36,7 @@ One line per part; each part is a dated note and stays as it was published. On X
 - [Part 13](/2026/11/16/frankenstein-part-13.html): three small changes served since 15 November read prompts 8.7% faster at 8 sessions; adaptive verification made each step 41% shorter and still lost 8.4% of output; and why tasks per hour moves with how much the model writes, which corrects a line in Part 12.
 - [Part 14](/2026/11/19/frankenstein-part-14.html): on real coding-agent traffic, in minutes that began and ended with 8 requests running, the drafter guessing 3 tokens ahead wrote 8.2% more output tokens per second than 5 (4 ahead: +4.8%); engine steps got 21% shorter while each draft yielded 16% fewer tokens. This revises Part 10's choice of 5, and the server now guesses 3 ahead.
 - [Part 15](/2026/12/09/frankenstein-part-15.html): three weeks of trying to beat the served setup, with six trials on the GPUs and a long list of ideas on paper, and nothing has replaced it so far. A community two-GPU fork of NVIDIA Hyperflare decoded 11 to 18% faster but read fresh prompts 11 to 21% slower and took 15% longer on a three-turn conversation with 8 users. Our server differs from itself after a restart about as much as our quality gate allowed a change to, so every comparison is now judged against a same-day self-comparison. Next: a bigger GPU cache for the experts.
+- [What didn't pay](/2026/12/09/what-didnt-pay.html) (a companion to Parts 10 to 15, not a numbered part): nearly twenty levers we measured and dropped, with the numbers. Three things paid: the KV cache in host RAM, odd CUDA-graph sizes and drafting 3 tokens ahead instead of 5. Speculative-decoding tweaks came out flat or slower, and the MoE kernel already reads memory at its floor.
 
 ## Throughput: several users at once
 
@@ -352,6 +353,7 @@ AI agents (Claude and GPT models) designed, ran and checked these measurements a
 
 ## Changelog
 
+- **9 December 2026, 15:37 UTC:** no number changed. [What didn't pay](/2026/12/09/what-didnt-pay.html), the list of levers we measured and dropped, is linked under "The story so far".
 - **9 December 2026, 12:59 UTC:** no number changed. [Part 15](/2026/12/09/frankenstein-part-15.html) is linked under "The story so far". The served setup is the same as in Part 14.
 - **21 November 2026, 14:32 UTC:** no number changed. The section on other setups is now titled "one user at a time" and opens by saying so. It also says our row is the one-user setup of 5 November, measured before the changes for several users at once. The table row and the chart say the same.
 - **21 November 2026, 14:30 UTC:** no number changed. At a glance and the Throughput section add that the tasks-per-hour figures come from the set of agent tasks we used in mid-November, which has changed since, so later runs won't be directly comparable.
