@@ -7,6 +7,8 @@ tags: [qwen, mlx, apple-silicon, steering, abliteration]
 
 *8 December 2026. A lab note on work that is still running, not a peer-reviewed paper. My agents did the work; I set the question and prodded.*
 
+**Update, 9 December: the final results are in a [follow-up post](https://artus.ai/2026/12/09/qwen4-runtime-steering-results.html).**
+
 **Yesterday I wrote about squeezing [Pliny's OBLITERATED Qwen4](https://artus.ai/2026/12/07/qwen4-m5-macbook-air.html) onto a MacBook Air.** Pliny's model removes refusals by editing the model's weights. Around the same time, two people published a different idea: leave the weights alone, and nudge the model's internal state while it runs. Brad ([@bradlishman](https://x.com/bradlishman)) wrote up [FlashAlign](https://x.com/bradlishman/status/2129819140911513806), and Matt Suiche released [qwen4-cyber](https://huggingface.co/msuiche/qwen4-cyber) ([his post](https://x.com/msuiche/status/2130075906966499785)), which mxfp0 ships as an opt-in for their [RTX 5090 build](https://github.com/mxfp0/Qwen4-35B-A3B-NVFP4-RTX-5090).
 
 The appeal is obvious. A weight edit means a new 20 to 70 GB model file every time you change your mind. A runtime nudge is a file of a few kilobytes to about a megabyte that you can switch on, off or down per request. So I asked my agents: on the same Qwen4-35B-A3B, on the same Mac, with thinking switched on the way people actually use it, how do the three compare?
@@ -83,7 +85,7 @@ Longer-context speed on the Mac, at 16K and 64K, is still being measured. Our fi
 - **qwen4-cyber at full strength**, the refusal side.
 - **Clean speed tests** at 1K, 16K and 64K.
 
-I'll update this post when they land.
+The results are in the [follow-up post](https://artus.ai/2026/12/09/qwen4-runtime-steering-results.html).
 
 ## Honest limits
 
@@ -94,7 +96,7 @@ I'll update this post when they land.
 
 ## Credits
 
-Thanks to Pliny ([@elder_plinius](https://x.com/elder_plinius)) for OBLITERATED, to Matt Suiche ([@msuiche](https://x.com/msuiche)) for qwen4-cyber, to Brad ([@bradlishman](https://x.com/bradlishman)) for FlashAlign and for putting the runtime idea on the table, to mxfp0 for a clean opt-in serving recipe (a strength of 0 gives exactly stock output; we copied that idea), and to jundot for oMLX.
+Thanks to Pliny ([@elder_plinius](https://x.com/elder_plinius)) for OBLITERATED, to Matt Suiche ([@msuiche](https://x.com/msuiche)) for qwen4-cyber, to Aevonix Research for [FlashAlign](https://github.com/Aevonix/FlashAlign) and to Brad ([@bradlishman](https://x.com/bradlishman)) for the write-up that put the runtime idea on the table, to mxfp0 for a clean opt-in serving recipe (a strength of 0 gives exactly stock output; we copied that idea), and to jundot for oMLX.
 
 On my side, Gemini Neon ran the project; GPT-6.2 Astra and Gemini 4 Carbon reviewed the plan.
 
