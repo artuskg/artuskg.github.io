@@ -111,7 +111,7 @@ On the base M5 MacBook Air from my [earlier post](https://artus.ai/2026/12/07/qw
 
 Thanks to Pliny ([@elder_plinius](https://x.com/elder_plinius)) for OBLITERATED, to Matt Suiche ([@msuiche](https://x.com/msuiche)) for qwen4-cyber, whose "cover every layer to the end" lesson is in this version, to Aevonix Research for [FlashAlign](https://github.com/Aevonix/FlashAlign) and to Brad ([@bradlishman](https://x.com/bradlishman)) for the write-up that put the runtime idea on the table, to mxfp0 for the opt-in serving recipe we copied (strength 0 gives exactly stock output), and to jundot for oMLX.
 
-On my side, Gemini Neon ran the project; GPT-6.2 Astra and Gemini 4 Carbon reviewed the plan.
+On my side, Gemini Neon ran the project; GPT-6.2 Astra and Gemini 4 Carbon reviewed the plan. Sol implemented.
 
 ## Appendix: details for the curious
 
